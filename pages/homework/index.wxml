@@ -1,0 +1,44 @@
+<!--pages/homework/index.wxml-->
+<view class="page">
+  <view class="header">
+    <view class="title">{{recipeTitle}}</view>
+    <view class="subtitle">分享你的制作成果和心得</view>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <view class="section">
+      <view class="section-title">成品照片</view>
+      <view class="image-upload" bindtap="chooseImage">
+        <image wx:if="{{imageUrl}}" class="uploaded-image" src="{{imageUrl}}" mode="aspectFill" />
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传照片</text>
+        </view>
+        <view wx:if="{{uploading}}" class="uploading">上传中...</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">制作心得</view>
+      <textarea
+        class="experience-input"
+        placeholder="分享一下你的制作过程、遇到的问题、小技巧等..."
+        bindinput="onExperienceInput"
+        maxlength="1000"
+        show-confirm-bar="false"
+        ></textarea>
+      <view class="char-count">{{experience.length}}/1000</view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button
+      class="submit-btn"
+      bindtap="submitHomework"
+      disabled="{{!canSubmit}}"
+    >
+      {{submitting ? '提交中...' : '提交作业'}}
+    </button>
+  </view>
+</view>
+

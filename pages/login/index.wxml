@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="title">登录</view>
+
+    <view class="field">
+      <text class="label">用户名</text>
+      <input placeholder="请输入用户名" value="{{username}}" bindinput="onUsernameInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">密码</text>
+      <input placeholder="请输入密码" password value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+
+    <button class="btn" type="primary" bindtap="doLogin">登录</button>
+  </view>
+</view>
+

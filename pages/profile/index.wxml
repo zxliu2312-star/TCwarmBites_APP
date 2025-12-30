@@ -1,0 +1,55 @@
+<!-- pages/profile/index.wxml -->
+<view class="container">
+  <!-- 未登录状态：不展示头像/用户信息，直接提示登录 -->
+  <view wx:if="{{!isLogin}}" class="not-logged-in" bindtap="goToLogin">
+    <view class="login-row">
+      <text class="login-title">登录</text>
+      <text class="login-arrow">›</text>
+    </view>
+    <text class="login-subtitle">登录后查看个人中心</text>
+  </view>
+  
+  <!-- 已登录状态 -->
+  <view wx:else class="logged-in">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <view class="user-header">
+        <image class="avatar" src="{{user.avatar || '/images/default-avatar.png'}}"></image>
+        <view class="user-info">
+          <view class="username">{{user.name || '暖食记用户'}}</view>
+          <view class="user-id" bindtap="copyUserId">ID: {{user.id}} <text class="copy-tip">(点击复制)</text></view>
+        </view>
+      </view>
+      <view class="user-motto">{{user.motto || '让做饭更轻松，让家的味道更温暖，我是假的'}}</view>
+    </view>
+    
+    <!-- 数据统计 -->
+    <view class="stats-container">
+      <view class="stat-item" bindtap="goFavorites">
+        <text class="stat-value">{{user.stats.favorites || 0}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{user.stats.likes || 0}}</text>
+        <text class="stat-label">获赞</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{user.stats.cooks || 0}}</text>
+        <text class="stat-label">做过</text>
+      </view>
+    </view>
+    
+    <!-- 关于我们 -->
+    <view class="about-section">
+      <view class="section-title">关于我们</view>
+      <view class="about-content">
+        <text>暖食记是一款专注家庭厨房灵感的工具，提供精选菜谱、步骤指引和烹饪提示。</text>
+        <text>产品理念：轻量、好看、好用。让每个普通厨房都能做出温暖的一餐。</text>
+        <text>反馈与合作：warmbites@support.com</text>
+      </view>
+    </view>
+    
+    <!-- 退出登录 -->
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

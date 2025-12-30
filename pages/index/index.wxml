@@ -1,0 +1,111 @@
+<view class="page">
+  <!-- 顶部 -->
+  <view class="hero">
+    <view class="brand">
+      <view class="title">暖食记</view>
+      <view class="subtitle">在手机上找到今天的灵感</view>
+    </view>
+    <view class="search-bar">
+      <icon class="icon-box-img" type="search" size="14"></icon>
+      <input class="search-input" placeholder="搜索菜名或口味" bindinput="onSearchInput" value="{{searchQuery}}" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="cat-bar" scroll-x>
+    <view class="cat-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="cat-chip {{selectedCategory===item ? 'active' : ''}} {{item==='更多' ? 'more-btn' : ''}}"
+        data-cat="{{item}}"
+        bindtap="selectCategory"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 菜谱列表 -->
+  <scroll-view class="list" scroll-y>
+    <view class="waterfall">
+      <view class="column">
+        <view
+          wx:for="{{leftColumnRecipes}}"
+          wx:key="id"
+          class="recipe-card"
+          data-id="{{item.id}}"
+          bindtap="openRecipe"
+        >
+          <image
+            class="cover"
+            src="{{item.image}}"
+            mode="aspectFill"
+            style="height: {{item.cardHeight}}rpx;"
+          />
+          <view class="card-body">
+            <view class="card-title">{{item.title}}</view>
+            <view class="card-meta">
+              <text>{{item.time}}</text>
+              <view class="meta-actions">
+                <view class="actions">
+                  <view class="action like {{item.isLiked ? 'active' : ''}} {{likeAnimId===item.id ? 'anim' : ''}}" data-id="{{item.id}}" catchtap="toggleLike">
+                    <image wx:if="{{item.isLiked}}" class="action-icon" src="/data/components/like.png" mode="aspectFit" />
+                    <image wx:else class="action-icon" src="/data/components/preLike.png" mode="aspectFit" />
+                    <text class="action-count">{{item.likeCount}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="tag-row">
+              <view class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</view>
+            </view>
+
+          </view>
+        </view>
+      </view>
+
+      <view class="column">
+        <view
+          wx:for="{{rightColumnRecipes}}"
+          wx:key="id"
+          class="recipe-card"
+          data-id="{{item.id}}"
+          bindtap="openRecipe"
+        >
+          <image
+            class="cover"
+            src="{{item.image}}"
+            mode="aspectFill"
+            style="height: {{item.cardHeight}}rpx;"
+          />
+          <view class="card-body">
+            <view class="card-title">{{item.title}}</view>
+            <view class="card-meta">
+              <text>{{item.time}}</text>
+              <view class="meta-actions">
+                <view class="actions">
+                  <view class="action like {{item.isLiked ? 'active' : ''}} {{likeAnimId===item.id ? 'anim' : ''}}" data-id="{{item.id}}" catchtap="toggleLike">
+                    <image wx:if="{{item.isLiked}}" class="action-icon" src="/data/components/like.png" mode="aspectFit" />
+                    <image wx:else class="action-icon" src="/data/components/preLike.png" mode="aspectFit" />
+                    <text class="action-count">{{item.likeCount}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="tag-row">
+              <view class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</view>
+            </view>
+
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredRecipes.length===0}}" class="empty">
+      暂无匹配菜谱，换个关键词试试～
+    </view>
+  </scroll-view>
+
+</view>
+

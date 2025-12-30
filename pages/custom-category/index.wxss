@@ -1,0 +1,147 @@
+/* pages/custom-category/index.wxss */
+.page {
+  min-height: 100vh;
+  background: #f7f2ed;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #ffe6cc, #fff5e9);
+  padding: 40rpx 30rpx;
+  border-bottom-left-radius: 32rpx;
+  border-bottom-right-radius: 32rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #d35400;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.section {
+  background-color: #fff;
+  margin: 20rpx;
+  padding: 30rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.add-form {
+  display: flex;
+  gap: 15rpx;
+  align-items: center;
+}
+
+.category-input {
+  flex: 1;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #ffb872, #ff8f4c);
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.category-item {
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.category-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.category-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  background-color: #fff;
+}
+
+.action-btn.edit {
+  color: #d35400;
+  border: 1rpx solid #d35400;
+}
+
+.action-btn.delete {
+  color: #ff6b6b;
+  border: 1rpx solid #ff6b6b;
+}
+
+.action-btn.save {
+  color: #fff;
+  background-color: #d35400;
+  border: none;
+}
+
+.action-btn.cancel {
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.category-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.edit-input {
+  padding: 15rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: 2rpx solid #d35400;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 15rpx;
+  justify-content: flex-end;
+}
+

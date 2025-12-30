@@ -1,0 +1,59 @@
+<!--pages/comment/index.wxml-->
+<view class="page">
+  <view class="header">
+    <view class="title">这道菜的评论 {{commentCount}}</view>
+  </view>
+
+  <scroll-view class="comment-list" scroll-y bindscrolltolower="loadMore">
+    <view wx:if="{{comments.length === 0 && !loading}}" class="empty">
+      暂无评论，快来发表第一条吧～
+    </view>
+
+    <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+      <view class="comment-left">
+        <image class="comment-avatar" src="{{item.userAvatar || '/data/components/userPage.png'}}" mode="aspectFill" />
+        <view class="comment-like-count">{{item.likeCount || 0}}</view>
+      </view>
+      <view class="comment-right">
+        <view class="comment-user-info">
+          <text class="comment-user-name">{{item.userName || '用户' + item.userId}}</text>
+          <text class="comment-time">{{formatTime(item.createTime)}}</text>
+        </view>
+        <view class="comment-content-wrapper">
+          <view class="comment-content {{item.expanded ? '' : 'comment-content-collapsed'}}" wx:if="{{item.content.length > 100}}">
+            {{item.expanded ? item.content : item.content.substring(0, 100) + '...'}}
+          </view>
+          <view class="comment-content" wx:else>
+            {{item.content}}
+          </view>
+          <view wx:if="{{item.content.length > 100}}" class="expand-btn" bindtap="toggleExpand" data-index="{{index}}">
+            {{item.expanded ? '收起' : '展开'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    <view wx:if="{{!hasMore && comments.length > 0}}" class="no-more">没有更多了</view>
+  </scroll-view>
+
+  <view class="comment-input-bar">
+    <input
+      class="comment-input"
+      placeholder="写下你的评论..."
+      value="{{commentInput}}"
+      bindinput="onCommentInput"
+      confirm-type="send"
+      bindconfirm="submitComment"
+    />
+    <button
+      class="submit-btn"
+      size="mini"
+      bindtap="submitComment"
+      disabled="{{submitting || !commentInput.trim()}}"
+    >
+      {{submitting ? '提交中...' : '发送'}}
+    </button>
+  </view>
+</view>
+

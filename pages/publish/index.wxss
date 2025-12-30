@@ -1,0 +1,289 @@
+/* pages/publish/index.wxss */
+.page {
+  height: 100vh;
+  background: #f7f2ed;
+}
+
+.content {
+  height: 100%;
+  padding-bottom: 40rpx;
+}
+
+.section {
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 图片上传 */
+.image-upload-area {
+  margin-top: 20rpx;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.cover-badge {
+  position: absolute;
+  bottom: 10rpx;
+  left: 10rpx;
+  background-color: #d35400;
+  color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+}
+
+.add-image-btn {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  background-color: #f9f9f9;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #999;
+}
+
+.add-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 输入框 */
+.input {
+  width: 100%;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 用料 */
+.ingredient-list {
+  margin-bottom: 20rpx;
+}
+
+.ingredient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.ingredient-content {
+  display: flex;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.ingredient-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.ingredient-amount {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.delete-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff6b6b;
+  font-size: 36rpx;
+}
+
+.add-ingredient-form {
+  display: flex;
+  gap: 10rpx;
+  align-items: center;
+}
+
+.ingredient-input {
+  flex: 1;
+  padding: 16rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.add-btn {
+  background-color: #d35400;
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 0 30rpx;
+}
+
+/* 步骤 */
+.step-list {
+  margin-bottom: 20rpx;
+}
+
+.step-item {
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.step-number {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #d35400;
+}
+
+.step-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  color: #666;
+  padding: 8rpx 12rpx;
+  background-color: #fff;
+  border-radius: 6rpx;
+}
+
+.action-btn.delete {
+  color: #ff6b6b;
+}
+
+.step-image-area {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 15rpx;
+  background-color: #f0f0f0;
+}
+
+.step-image {
+  width: 100%;
+  height: 100%;
+}
+
+.step-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 26rpx;
+  border: 2rpx dashed #ddd;
+}
+
+.step-desc {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 15rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.add-step-btn {
+  width: 100%;
+  background-color: #fff5eb;
+  color: #d35400;
+  border: 2rpx dashed #d35400;
+  border-radius: 8rpx;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+}
+
+/* 发布按钮 */
+.publish-section {
+  padding: 40rpx 30rpx;
+}
+
+.publish-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ffb872, #ff8f4c);
+  color: #fff;
+  border-radius: 40rpx;
+  padding: 28rpx 0;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(255, 143, 76, 0.3);
+}
+
+.publish-btn[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}
+

@@ -1,0 +1,57 @@
+<!--pages/custom-category/index.wxml-->
+<view class="page">
+  <view class="header">
+    <view class="title">自定义分类</view>
+    <view class="subtitle">添加你喜欢的分类标签</view>
+  </view>
+
+  <!-- 添加新分类 -->
+  <view class="section">
+    <view class="section-title">添加新分类</view>
+    <view class="add-form">
+      <input 
+        class="category-input" 
+        placeholder="输入分类名称，如：素食、甜品、早餐..." 
+        value="{{newCategory}}"
+        bindinput="onNewCategoryInput"
+        confirm-type="done"
+        bindconfirm="addCategory"
+        maxlength="10"
+      />
+      <button class="add-btn" size="mini" bindtap="addCategory">添加</button>
+    </view>
+  </view>
+
+  <!-- 我的分类 -->
+  <view class="section">
+    <view class="section-title">我的分类</view>
+    <view wx:if="{{customCategories.length === 0}}" class="empty">
+      <text>还没有自定义分类，快来添加吧～</text>
+    </view>
+    <view wx:else class="category-list">
+      <view class="category-item" wx:for="{{customCategories}}" wx:key="index" wx:for-item="category" wx:for-index="catIndex">
+        <view wx:if="{{editingIndex !== catIndex}}" class="category-content">
+          <text class="category-name">{{category}}</text>
+          <view class="category-actions">
+            <text class="action-btn edit" data-index="{{catIndex}}" bindtap="startEdit">编辑</text>
+            <text class="action-btn delete" data-index="{{catIndex}}" bindtap="deleteCategory">删除</text>
+          </view>
+        </view>
+        <view wx:else class="category-edit">
+          <input 
+            class="edit-input" 
+            value="{{editingName}}"
+            bindinput="onEditInput"
+            focus="{{true}}"
+            maxlength="10"
+          />
+          <view class="edit-actions">
+            <text class="action-btn save" bindtap="saveEdit">保存</text>
+            <text class="action-btn cancel" bindtap="cancelEdit">取消</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

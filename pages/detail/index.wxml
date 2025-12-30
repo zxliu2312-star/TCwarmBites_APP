@@ -1,0 +1,129 @@
+<!--pages/detail/index.wxml-->
+<view class="page" wx:if="{{recipe}}">
+  <!-- 图片轮播 -->
+  <view class="image-container">
+    <swiper
+      wx:if="{{recipe && recipe.images && recipe.images.length > 0}}"
+      class="image-swiper"
+      indicator-dots="{{true}}"
+      indicator-color="rgba(255,255,255,0.5)"
+      indicator-active-color="#fff"
+      current="{{currentImageIndex}}"
+      bindchange="onImageChange"
+      autoplay="{{false}}"
+    >
+      <swiper-item wx:for="{{recipe.images}}" wx:key="index" class="swiper-item">
+        <image class="recipe-image" src="{{item}}" mode="aspectFill" lazy-load="{{true}}" />
+      </swiper-item>
+    </swiper>
+    <view wx:else class="image-placeholder">
+      <text>图片加载中...</text>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <!-- 菜名 -->
+    <view class="header-section">
+      <text class="recipe-title">{{recipe.title}}</text>
+    </view>
+
+    <!-- 用户信息 -->
+    <view class="user-section">
+      <view class="user-info">
+        <image class="avatar" src="https://via.placeholder.com/80" mode="aspectFill" />
+        <text class="username">美食达人</text>
+      </view>
+      <view class="follow-btn {{isFollowing ? 'followed' : ''}}" bindtap="toggleFollow">
+        {{isFollowing ? '已关注✓' : '关注'}}
+      </view>
+    </view>
+
+    <!-- 用料和用量 -->
+    <view class="ingredients-section">
+      <view class="section-title">用料</view>
+      <view class="ingredients-grid">
+        <view class="ingredient-item" wx:for="{{parsedIngredients}}" wx:key="name">
+          <view class="ingredient-name">{{item.name}}</view>
+          <view class="ingredient-dash"></view>
+          <view class="ingredient-amount">{{item.amount}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大家交的作业 -->
+    <view class="homework-section">
+      <view class="section-header">
+        <text class="section-title">大家交的作业 {{homeworkCount}}</text>
+        <text class="more-link" bindtap="goToHomeworkList">查看全部</text>
+      </view>
+      <view wx:if="{{homeworks.length === 0 && !loadingHomeworks}}" class="empty-hint">
+        还没有人交作业，快来第一个交作业吧～
+      </view>
+      <view class="homework-list">
+        <view class="homework-item" wx:for="{{homeworks}}" wx:key="id">
+          <view class="homework-left">
+            <view class="homework-header">
+              <image class="homework-avatar" src="{{item.userAvatar || '/data/components/userPage.png'}}" mode="aspectFill" />
+              <view class="homework-user-info">
+                <text class="homework-user-name">{{item.userName || '用户' + item.userId}}</text>
+                <text class="homework-date">{{formatTime(item.createTime)}}</text>
+              </view>
+            </view>
+            <view class="homework-experience">{{item.experience}}</view>
+          </view>
+          <view class="homework-right">
+            <view class="homework-like-count">{{item.likeCount || 0}}</view>
+            <image wx:if="{{item.imageUrl}}" class="homework-image" src="{{item.imageUrl}}" mode="aspectFill" />
+            <view wx:else class="homework-image placeholder">暂无图片</view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{homeworks.length > 0}}" class="submit-homework-btn" bindtap="goToHomework">
+        <text>📝 我也要交作业</text>
+      </view>
+    </view>
+
+    <!-- 评论区 -->
+    <view class="comment-section">
+      <view class="section-header">
+        <text class="section-title">评论区</text>
+        <text class="more-link" bindtap="goToComment">查看更多</text>
+      </view>
+      <view wx:if="{{comments.length === 0 && !loadingComments}}" class="empty-hint">
+        还没有评论，快来发表第一条吧～
+      </view>
+      <view class="comment-list">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="id" wx:for-item="comment">
+          <view class="comment-header">
+            <text class="comment-user">用户{{comment.userId}}</text>
+            <text class="comment-time">{{formatTime(comment.createTime)}}</text>
+          </view>
+          <view class="comment-content">{{comment.content}}</view>
+        </view>
+      </view>
+      <view wx:if="{{comments.length > 0}}" class="view-all-comments" bindtap="goToComment">
+        查看全部评论
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部导航栏 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="toggleFavorite">
+      <image class="nav-icon" src="{{isFavorited ? '/data/components/collect.png' : '/data/components/preCollect.png'}}" mode="aspectFit" />
+      <text class="nav-count" wx:if="{{favoriteCount > 0}}">{{favoriteCount}}</text>
+    </view>
+    <view class="nav-item" bindtap="goToComment">
+      <image class="nav-icon" src="/data/components/commit.png" mode="aspectFit" />
+      <text class="nav-count" wx:if="{{commentCount > 0}}">{{commentCount}}</text>
+    </view>
+    <view class="nav-item nav-item-with-text" bindtap="goToHomework">
+      <image class="nav-icon" src="/data/components/camera.png" mode="aspectFit" />
+      <text class="nav-text">交作业</text>
+    </view>
+    <view class="nav-item nav-item-primary" bindtap="startCook">
+      <text class="nav-text-primary">开做</text>
+    </view>
+  </view>
+</view>
+

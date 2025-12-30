@@ -1,0 +1,92 @@
+<!--pages/publish/index.wxml-->
+<view class="page">
+  <scroll-view class="content" scroll-y>
+    <!-- 图片上传 -->
+    <view class="section">
+      <view class="section-title">菜品图片（最多5张，第一张作为封面）</view>
+      <view class="image-upload-area">
+        <view class="image-list">
+          <view class="image-item" wx:for="{{images}}" wx:key="index">
+            <image class="uploaded-image" src="{{item}}" mode="aspectFill" />
+            <view class="delete-btn" data-index="{{index}}" bindtap="deleteImage">×</view>
+            <view class="cover-badge" wx:if="{{index === 0}}">封面</view>
+          </view>
+          <view class="add-image-btn" wx:if="{{images.length < 5}}" bindtap="chooseImages">
+            <text class="add-icon">+</text>
+            <text class="add-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="section">
+      <view class="section-title">菜谱标题</view>
+      <input class="input" placeholder="请输入菜谱标题" value="{{title}}" bindinput="onTitleInput" maxlength="50" />
+    </view>
+
+    <view class="section">
+      <view class="section-title">背后的故事</view>
+      <textarea class="textarea" placeholder="分享这道菜背后的故事..." value="{{story}}" bindinput="onStoryInput" maxlength="500" />
+    </view>
+
+    <!-- 用料 -->
+    <view class="section">
+      <view class="section-title">用料</view>
+      <view class="ingredient-list">
+        <view class="ingredient-item" wx:for="{{ingredients}}" wx:key="index">
+          <view class="ingredient-content">
+            <text class="ingredient-name">{{item.name}}</text>
+            <text class="ingredient-amount" wx:if="{{item.amount}}">{{item.amount}}</text>
+          </view>
+          <view class="delete-icon" data-index="{{index}}" bindtap="deleteIngredient">×</view>
+        </view>
+      </view>
+      <view class="add-ingredient-form">
+        <input class="ingredient-input" placeholder="食材名称" value="{{currentIngredientName}}" bindinput="onIngredientNameInput" />
+        <input class="ingredient-input" placeholder="用量（可选）" value="{{currentIngredientAmount}}" bindinput="onIngredientAmountInput" />
+        <button class="add-btn" size="mini" bindtap="addIngredient">添加</button>
+      </view>
+    </view>
+
+    <!-- 步骤 -->
+    <view class="section">
+      <view class="section-title">做法步骤</view>
+      <view class="step-list">
+        <view class="step-item" wx:for="{{steps}}" wx:key="order" wx:for-item="step" wx:for-index="stepIndex">
+          <view class="step-header">
+            <text class="step-number">步骤 {{stepIndex + 1}}</text>
+            <view class="step-actions">
+              <text class="action-btn" data-index="{{stepIndex}}" bindtap="moveStepUp" wx:if="{{stepIndex > 0}}">↑</text>
+              <text class="action-btn" data-index="{{stepIndex}}" bindtap="moveStepDown" wx:if="{{stepIndex < steps.length - 1}}">↓</text>
+              <text class="action-btn delete" data-index="{{stepIndex}}" bindtap="deleteStep">删除</text>
+            </view>
+          </view>
+          <view class="step-image-area" bindtap="chooseStepImage" data-index="{{stepIndex}}">
+            <image wx:if="{{step.image}}" class="step-image" src="{{step.image}}" mode="aspectFill" />
+            <view wx:else class="step-image-placeholder">
+              <text>+ 添加步骤图片</text>
+            </view>
+          </view>
+          <textarea 
+            class="step-desc" 
+            placeholder="描述这个步骤..." 
+            value="{{step.description}}" 
+            bindinput="onStepDescInput"
+            data-index="{{stepIndex}}"
+            maxlength="200"
+          />
+        </view>
+      </view>
+      <button class="add-step-btn" size="mini" bindtap="addStep">+ 添加步骤</button>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="publish-section">
+      <button class="publish-btn" bindtap="publishRecipe" disabled="{{publishing}}">
+        {{publishing ? '发布中...' : '发布这个菜谱'}}
+      </button>
+    </view>
+  </scroll-view>
+</view>
+

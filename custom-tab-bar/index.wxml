@@ -1,0 +1,15 @@
+<!--custom-tab-bar/index.wxml-->
+<view class="tab-bar">
+  <view class="tab-bar-item" data-path="{{list[0].pagePath}}" data-index="0" bindtap="switchTab">
+    <image class="tab-bar-icon {{selected === 0 ? 'selected' : ''}}" src="{{list[0].iconPath}}" mode="aspectFit" />
+    <text class="tab-bar-text {{selected === 0 ? 'selected' : ''}}">{{list[0].text}}</text>
+  </view>
+  <view class="tab-bar-item publish-btn" bindtap="goToPublish">
+    <image class="tab-bar-icon publish-icon" src="/data/components/add.png" mode="aspectFit" />
+  </view>
+  <view class="tab-bar-item" data-path="{{list[1].pagePath}}" data-index="1" bindtap="switchTab">
+    <image class="tab-bar-icon {{selected === 1 ? 'selected' : ''}}" src="{{list[1].iconPath}}" mode="aspectFit" />
+    <text class="tab-bar-text {{selected === 1 ? 'selected' : ''}}">{{list[1].text}}</text>
+  </view>
+</view>
+
